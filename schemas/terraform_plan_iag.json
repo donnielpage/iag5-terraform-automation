@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "terraform-plan",
+  "title": "Terraform Plan",
+  "description": "Input parameters for the terraform-plan.sh script. Runs terraform plan in a previously initialized working directory under /home/itential/terraform_spaces.",
+  "type": "object",
+  "properties": {
+    "repo": {
+      "type": "string",
+      "description": "Full HTTPS URL of the git repository. Used to resolve the initialized working directory under /home/itential/terraform_spaces.",
+      "minLength": 1
+    },
+    "working-dir": {
+      "type": "string",
+      "description": "Path within the repository that was initialized by terraform-prep.sh. Must match the working-dir used during the prep step.",
+      "minLength": 1
+    }
+  },
+  "required": ["repo", "working-dir"]
+}

@@ -1,0 +1,4 @@
+iagctl create executable-object terraform-cloudauth \
+--exec-command /opt/itential/bin/terraform-cloudauth.sh \
+--description "Writes Vars as env vars to be sourced by subsequent scripts" \
+--tag IaC

@@ -1,0 +1,6 @@
+iagctl create service executable terraform-plan \
+--executable-object terraform-plan \
+--description "Terraform Plan" \
+--arg-format "--{{.Key}} {{.Value}}" \
+--decorator tfplan \
+--tag IaC

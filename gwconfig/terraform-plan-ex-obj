@@ -1,0 +1,4 @@
+iagctl create executable-object terraform-plan \
+--exec-command /opt/itential/bin/terraform-plan.sh \
+--description "Runs terraform plan -out=tfplan -input=false in the git directory" \
+--tag IaC

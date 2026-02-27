@@ -1,0 +1,6 @@
+iagctl create service executable terraform-prep \
+--executable-object terraform-prep \
+--description "Terraform Prep" \
+--arg-format "--{{.Key}} {{.Value}}" \
+--decorator tfprep \
+--tag IaC

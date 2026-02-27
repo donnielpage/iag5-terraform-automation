@@ -1,0 +1,4 @@
+iagctl create executable-object terraform-prep \
+--exec-command /opt/itential/bin/terraform-prep.sh \
+--description "Sparse-clones a working directory from a git repository and runs terraform init -input=false in that directory" \
+--tag IaC

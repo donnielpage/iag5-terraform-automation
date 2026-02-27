@@ -1,0 +1,6 @@
+iagctl create service executable terraform-cloudauth \
+--executable-object terraform-cloudauth \
+--description "Terraform CloudAuth" \
+--arg-format "--{{.Key}} {{.Value}}" \
+--decorator tfcloudauth \
+--tag IaC

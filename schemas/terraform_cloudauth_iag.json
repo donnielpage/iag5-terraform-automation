@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "terraform-cloudauth",
+  "title": "Terraform Cloud Auth",
+  "description": "Input parameters for the terraform-cloudauth.sh script. Accepts a JSON object of key/value pairs and writes them as environment variables to /home/itential/terraform_spaces/<repo-name>/.env.vars for use by subsequent terraform scripts.",
+  "type": "object",
+  "properties": {
+    "repo": {
+      "type": "string",
+      "description": "Full HTTPS URL of the git repository. Used to locate the initialized directory under /home/itential/terraform_spaces.",
+      "minLength": 1
+    },
+    "vars": {
+      "type": "object",
+      "description": "JSON object of environment variable names and values to persist. Keys become environment variable names; values must be strings. Example: {\"TF_VAR_subscription_id\": \"abc\", \"TF_VAR_tenant_id\": \"xyz\"}.",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 1
+    }
+  },
+  "required": ["repo", "vars"]
+}

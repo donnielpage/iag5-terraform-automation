@@ -1,0 +1,33 @@
+iagctl create decorator tfapply \
+--schema '{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tfapply",
+  "title": "Terraform Apply",
+  "description": "Input parameters for the terraform-apply.sh script. Runs terraform apply against the tfplan binary produced by terraform-plan.sh, then exports the resulting state to tfstate.json.",
+  "type": "object",
+  "properties": {
+    "repo": {
+      "type": "string",
+      "description": "Full HTTPS URL of the git repository. Used to resolve the initialized working directory under terraform_spaces.",
+      "minLength": 1
+    },
+    "working-dir": {
+      "type": "string",
+      "description": "Path within the repository that was initialized by terraform-prep.sh. Must match the working-dir used during the prep and plan steps.",
+      "minLength": 1
+    },
+    "auto-approve": {
+      "type": "boolean",
+      "description": "Skip the interactive approval prompt and apply or destroy immediately. Set to true for fully automated pipelines. Defaults to false.",
+      "default": false
+    },
+    "destroy": {
+      "type": "boolean",
+      "description": "Destroy all managed infrastructure instead of applying a plan. When true, no tfplan file is required. Defaults to false.",
+      "default": false
+    }
+  },
+  "required": ["repo", "working-dir"]
+}' \
+--tag IaC \
+--description "Input parameters for terraform-apply script"

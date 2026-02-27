@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "terraform-prep",
+  "title": "Terraform Prep",
+  "description": "Input parameters for the terraform-prep.sh script. Clones a working directory from a git repository and runs terraform init in that directory.",
+  "type": "object",
+  "properties": {
+    "repo": {
+      "type": "string",
+      "description": "Full HTTPS URL of the git repository to clone.",
+      "minLength": 1
+    },
+    "working-dir": {
+      "type": "string",
+      "description": "Path within the cloned repository to sparse-checkout and run terraform init.",
+      "minLength": 1
+    }
+  },
+  "required": ["repo", "working-dir"]
+}

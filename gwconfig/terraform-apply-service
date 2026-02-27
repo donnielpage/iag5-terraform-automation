@@ -1,0 +1,6 @@
+iagctl create service executable terraform-apply \
+--executable-object terraform-apply \
+--description "Terraform Apply" \
+--arg-format "--{{.Key}} {{.Value}}" \
+--decorator tfapply \
+--tag IaC
