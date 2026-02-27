@@ -1,3 +1,26 @@
+# IAG5 Terraform Automation
+
+Shell scripts, IAG decorator schemas, and gateway configuration for running Terraform workflows through **Itential Automation Gateway (IAG) v5** and **Itential Automation Platform (IAP)**.
+
+## Repository Structure
+
+```
+iag5-terraform-automation/
+  scripts/       # Shell scripts invoked by IAG decorators
+  schemas/       # JSON Schema definitions for IAG decorator input validation
+  gwconfig/      # Exported IAG gateway objects (services, decorators, execution objects)
+  README.md      # This file — workflow documentation
+```
+
+## Requirements
+
+- Itential Automation Gateway v5
+- `git` and `terraform` on the IAG host PATH
+- Write access to `/home/itential/terraform_spaces` on the IAG host
+- `GIT_TOKEN` environment variable set on the IAG host (private repositories only)
+
+---
+
 # Terraform Workflow — IAP/IAG Automation
 
 End-to-end Terraform automation executed through Itential Automation Platform (IAP) via Itential Automation Gateway (IAG) decorators. Two paths are covered: **Provision** (deploy infrastructure) and **Teardown** (destroy and clean up).
