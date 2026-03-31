@@ -1,0 +1,35 @@
+decorators:
+  - name: write-tf-state
+    schema:
+      $id: write-tf-state
+      $schema: https://json-schema.org/draft/202012/schema
+      type: object
+      required:
+        - content
+        - file_path
+      properties:
+        content:
+          type: object
+          description: "Terraform state object from LCM instanceData"
+        file_path:
+          type: string
+          description: "Absolute path to write the state file on the gateway"
+          default: "/home/itential/terraform_spaces/terraform.tfstate"
+      additionalProperties: false
+
+repositories:
+  - name: iag5-terraform-automation
+    url: https://github.com/donnielpage/iag5-terraform-automation.git
+    reference: main
+
+services:
+  - name: write-tf-state
+    type: python-script
+    description: Write Terraform state JSON to a file on the gateway
+    filename: write_tf_state.py
+    working-directory: write-tf-state
+    repository: iag5-terraform-automation
+    decorator: write-tf-state
+    tags:
+      - terraform
+      - iac
